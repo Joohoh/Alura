@@ -1,0 +1,151 @@
+/* ===== VARIÁVEIS GLOBAIS ===== */
+:root {
+    /* Define a cor de fundo escura (quase preto) usada na página */
+    --bg-color: #141414;
+    /* Define a cor de texto clara (branco puro) */
+    --text-light: #ffffff;
+    /* Define a cor de texto secundária (cinza médio) */
+    --text-muted: #808080;
+}
+
+/* ===== ESTILO DO CORPO DA PÁGINA ===== */
+body.main {
+    /* Remove a margem padrão do navegador */
+    margin: 0;
+    /* Remove o espaçamento interno padrão do navegador */
+    padding: 0;
+    /* Aplica a cor de fundo escura definida nas variáveis */
+    background-color: var(--bg-color);
+    /* Aplica a cor de texto clara definida nas variáveis */
+    color: var(--text-light);
+    /* Define a família de fontes em ordem de preferência (fallback) */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* Garante que o body ocupe no mínimo a altura total da tela */
+    min-height: 100vh;
+    /* Ativa o Flexbox para organizar os filhos do body */
+    display: flex;
+    /* Organiza os filhos em coluna (um abaixo do outro) */
+    flex-direction: column;
+}
+
+/* ===== ELEMENTO MAIN ===== */
+main {
+    /* Ativa o Flexbox dentro do main */
+    display: flex;
+    /* Organiza os filhos do main em coluna */
+    flex-direction: column;
+    /* Faz o main crescer e ocupar todo o espaço disponível no body */
+    flex: 1;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    /* Define a altura fixa da logo */
+    height: 45px;
+    /* Espaçamento: 20px no topo/baixo e 5% nas laterais */
+    margin: 20px 5%;
+    /* Alinha a logo ao início (esquerda) no eixo cruzado do flex */
+    align-self: flex-start; 
+}
+
+/* ===== ÁREA DE SELEÇÃO DE PERFIS ===== */
+.profile-selection {
+    /* Ativa o Flexbox para centralizar o conteúdo */
+    display: flex;
+    /* Organiza os filhos em coluna */
+    flex-direction: column;
+    /* Centraliza horizontalmente os filhos */
+    align-items: center;
+    /* Centraliza verticalmente os filhos */
+    justify-content: center;
+    /* Faz a seção crescer e ocupar o espaço disponível */
+    flex: 1;
+    /* Sobe o conteúdo 80px para cima para um posicionamento visual mais agradável */
+    margin-top: -80px; 
+}
+
+/* ===== TÍTULO PRINCIPAL ===== */
+.title-1 {
+    /* Tamanho de fonte responsivo: mínimo 24px, ideal 3.5% da largura, máximo 48px */
+    font-size: clamp(24px, 3.5vw, 48px);
+    /* Peso da fonte normal (sem negrito) */
+    font-weight: 400;
+    /* Espaço abaixo do título (1.5x o tamanho da fonte atual) */
+    margin-bottom: 1.5em;
+    /* Centraliza o texto */
+    text-align: center;
+}
+
+/* ===== GRADE DE PERFIS ===== */
+.profiles {
+    /* Ativa o Flexbox para alinhar os perfis lado a lado */
+    display: flex;
+    /* Espaçamento responsivo entre os perfis (2% da largura da tela) */
+    gap: 2vw;
+    /* Centraliza os perfis horizontalmente */
+    justify-content: center;
+    /* Permite quebra de linha caso os perfis não caibam em uma linha só */
+    flex-wrap: wrap;
+}
+
+/* ===== CARD DE PERFIL INDIVIDUAL ===== */
+.profile {
+    /* Remove o sublinhado padrão de links (<a>) */
+    text-decoration: none;
+    /* Muda o cursor para a mãozinha ao passar sobre o perfil */
+    cursor: pointer;
+}
+
+/* ===== ELEMENTO FIGURE (container da imagem + legenda) ===== */
+figure {
+    /* Remove a margem padrão do navegador no elemento figure */
+    margin: 0;
+    /* Ativa o Flexbox para organizar imagem e legenda */
+    display: flex;
+    /* Organiza em coluna: imagem acima, legenda abaixo */
+    flex-direction: column;
+    /* Centraliza imagem e legenda horizontalmente */
+    align-items: center;
+}
+
+/* ===== IMAGEM DENTRO DO FIGURE ===== */
+figure img {
+    /* Largura responsiva: mínimo 84px, ideal 10% da tela, máximo 200px */
+    width: clamp(84px, 10vw, 200px);
+    /* Altura responsiva com os mesmos valores — garante imagem quadrada */
+    height: clamp(84px, 10vw, 200px);
+    /* Recorta a imagem para preencher o quadrado sem distorcer */
+    object-fit: cover;
+    /* Inclui a borda no cálculo do tamanho total da imagem */
+    box-sizing: border-box;
+    /* Borda inicial transparente (reserva espaço para o hover sem "pular" o layout) */
+    border: 3px solid transparent;
+    /* Arredonda levemente os cantos da imagem */
+    border-radius: 4px;
+    /* Anima a mudança de cor da borda em 0.2s com suavização */
+    transition: border-color 0.2s ease-in-out;
+}
+
+/* ===== LEGENDA DA IMAGEM ===== */
+figcaption {
+    /* Aplica a cor de texto cinza (secundária) */
+    color: var(--text-muted);
+    /* Espaçamento acima da legenda */
+    margin-top: 0.8em;
+    /* Tamanho de fonte responsivo: mínimo 12px, ideal 1.3% da tela, máximo 20px */
+    font-size: clamp(12px, 1.3vw, 20px);
+    /* Anima a mudança de cor do texto em 0.2s com suavização */
+    transition: color 0.2s ease-in-out;
+}
+
+/* ===== EFEITOS DE INTERAÇÃO (HOVER) ===== */
+
+/* Quando o mouse passa sobre o .profile, muda a borda da imagem para branco */
+.profile:hover img {
+    border-color: var(--text-light);
+}
+
+/* Quando o mouse passa sobre o .profile, muda a cor da legenda para branco */
+.profile:hover figcaption {
+    color: var(--text-light);
+}
